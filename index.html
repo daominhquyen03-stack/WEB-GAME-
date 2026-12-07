@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Kho game apk qdz — Kho Game APK & Anime Đỉnh Cao</title>
+
+  <!-- Fontshare Typography (Clash Display + Satoshi) -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-image: url("1000328138.png");
+      --surface: rgba(13, 19, 38, 0.78);
+      --surface-elevated: rgba(20, 29, 58, 0.88);
+      --surface-glass: rgba(15, 23, 48, 0.65);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-glow: rgba(56, 189, 248, 0.55);
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-amber: #f59e0b;
+      --accent-emerald: #10b981;
+      --cta-bg: linear-gradient(135deg, #06b6d4 0%, #2563eb 55%, #f59e0b 140%);
+      --cta-shadow: 0 12px 30px -6px rgba(14, 165, 233, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+      --font-display: 'Clash Display', 'Satoshi', system-ui, -apple-system, sans-serif;
+      --font-body: 'Satoshi', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --ease-60: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--text-main);
+      background-color: #0b1020;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Nền ảnh đa anime 1000328138.png kết hợp lớp phủ làm dịu để chữ nổi bật */
+    .bg-layer {
+      position: fixed;
+      inset: -6%;
+      z-index: -2;
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      transform: translate3d(0, 0, 0) scale(1.04);
+      will-change: transform;
+      animation: bgFloat60 18s ease-in-out infinite alternate;
+    }
+
+    .bg-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(15, 23, 42, 0.36) 0%, rgba(9, 14, 28, 0.78) 68%, rgba(6, 9, 19, 0.92) 100%),
+        linear-gradient(180deg, rgba(10, 15, 30, 0.45) 0%, rgba(10, 15, 30, 0.82) 100%);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+
+    @keyframes bgFloat60 {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1.04);
+      }
+      100% {
+        transform: translate3d(0, -14px, 0) scale(1.07);
+      }
+    }
+
+    /* Animation vào trang mượt 60fps */
+    @keyframes enterUp60 {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 24px, 0) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    .anim-enter {
+      opacity: 0;
+      animation: enterUp60 0.72s var(--ease-60) forwards;
+      will-change: transform, opacity;
+    }
+
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.14s; }
+    .delay-3 { animation-delay: 0.22s; }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    /* Header / Brand */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 20px;
+      background: var(--surface-glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--cta-bg);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18px;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 4.4vw, 24px);
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .pill-status {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      white-space: nowrap;
+    }
+
+    /* Hero Banner 3D MotionSite style */
+    .hero {
+      position: relative;
+      border-radius: 26px;
+      padding: 26px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+      margin-bottom: 24px;
+      perspective: 1100px;
+      transform-style: preserve-3d;
+      transition: transform 0.25s var(--ease-60), border-color 0.25s ease;
+      will-change: transform;
+    }
+
+    .hero:hover {
+      border-color: var(--border-glow);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(26px, 6vw, 40px);
+      line-height: 1.12;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: clamp(14px, 3.6vw, 16px);
+      line-height: 1.6;
+      color: var(--text-sub);
+      max-width: 720px;
+    }
+
+    /* Section title */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 8px 0 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(19px, 4.6vw, 24px);
+      font-weight: 700;
+      margin: 0;
+      color: #ffffff;
+    }
+
+    .section-count {
+      font-size: 13px;
+      color: var(--text-sub);
+      background: var(--surface-glass);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Danh sách game ở trang chủ (Luồng bước 1) */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .game-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+      cursor: pointer;
+      perspective: 900px;
+      transform-style: preserve-3d;
+      transition: transform 0.24s var(--ease-60), box-shadow 0.24s var(--ease-60), border-color 0.24s ease;
+      will-change: transform;
+    }
+
+    .game-card:hover {
+      transform: translate3d(0, -6px, 0) scale(1.012);
+      border-color: var(--border-glow);
+      box-shadow: 0 26px 56px rgba(2, 132, 199, 0.28);
+    }
+
+    .game-cover-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0f172a;
+    }
+
+    .game-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s var(--ease-60);
+    }
+
+    .game-card:hover .game-cover {
+      transform: scale(1.06);
+    }
+
+    .game-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(9, 14, 28, 0.78);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      backdrop-filter: blur(8px);
+    }
+
+    .game-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .game-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0;
+      color: #ffffff;
+    }
+
+    .game-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .meta-chip {
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .game-excerpt {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-sub);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-open-btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 14px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-60), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .game-card:hover .card-open-btn {
+      background: rgba(2, 132, 199, 0.35);
+      border-color: var(--accent-cyan);
+    }
+
+    /* Giao diện chi tiết game (Luồng bước 2: bấm vào game -> vuốt mô tả + ảnh xen kẽ -> cài đặt ở cuối) */
+    .detail-view {
+      display: none;
+      border-radius: 26px;
+      padding: 20px 18px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.55);
+      margin-bottom: 32px;
+      animation: enterUp60 0.45s var(--ease-60) forwards;
+    }
+
+    .detail-view.active {
+      display: block;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 18px;
+      transition: transform 0.18s var(--ease-60), border-color 0.2s ease;
+    }
+
+    .back-btn:hover {
+      border-color: var(--accent-cyan);
+      transform: translate3d(-2px, 0, 0);
+    }
+
+    .detail-hero-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .detail-title {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 5.5vw, 34px);
+      margin: 0 0 10px;
+      color: #ffffff;
+    }
+
+    .detail-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    /* Phần vuốt qua mô tả + ảnh xen kẽ */
+    .story-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .story-block {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .story-block h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--accent-cyan);
+    }
+
+    .story-block p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.68;
+      color: var(--text-main);
+    }
+
+    .interleaved-img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+      display: block;
+    }
+
+    /* Khu vực cài đặt ở dưới cùng trang chi tiết (CTA Gallery tối nổi bật) */
+    .install-footer-box {
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: center;
+      background: linear-gradient(160deg, rgba(12, 18, 36, 0.96) 0%, rgba(18, 28, 56, 0.94) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+    }
+
+    .install-label {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
+    /* Nút bấm TẢI / CÀI ĐẶT phong cách CTA Gallery (nền tối + viền sáng nổi bật) */
+    .cta-download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 420px;
+      padding: 16px 24px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      background: #070b14;
+      border: 1.5px solid #38bdf8;
+      box-shadow:
+        0 0 24px rgba(56, 189, 248, 0.35),
+        0 14px 30px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.18s var(--ease-60), box-shadow 0.22s ease, background 0.22s ease;
+      will-change: transform;
+    }
+
+    .cta-download-btn:hover {
+      background: #0c1528;
+      border-color: #fbbf24;
+      box-shadow:
+        0 0 32px rgba(251, 191, 36, 0.42),
+        0 18px 36px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      transform: translate3d(0, -3px, 0) scale(1.015);
+    }
+
+    .cta-download-btn:active {
+      transform: translate3d(0, 1px, 0) scale(0.985);
+    }
+
+    /* Footer Design gọn gàng, rõ ràng */
+    .site-footer {
+      border-radius: 22px;
+      padding: 22px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13.5px;
+    }
+
+    .footer-links a {
+      color: var(--text-sub);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .footer-bottom {
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 12px 14px;
+      }
+      .pill-status {
+        display: none;
+      }
+      .hero {
+        padding: 20px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ảnh nền đa anime + lớp phủ tương phản -->
+  <div class="bg-layer" id="bgLayer" aria-hidden="true"></div>
+  <div class="bg-scrim" aria-hidden="true"></div>
+
+  <div class="container">
+    <!-- Thanh đầu trang -->
+    <header class="topbar anim-enter">
+      <div class="brand">
+        <div class="brand-badge">QDZ</div>
+        <div>
+          <div class="brand-name">Kho game apk qdz</div>
+          <div class="brand-sub">Kho Game APK • Anime &amp; Hành Động</div>
+        </div>
+      </div>
+      <div class="pill-status">60FPS • MediaFire Fast</div>
+    </header>
+
+    <!-- Khung giới thiệu 3D -->
+    <section class="hero anim-enter delay-1" id="hero3d">
+      <div class="hero-tag">⚡ CẬP NHẬT LIÊN TỤC • HỖ TRỢ FILE NHẸ &amp; NẶNG</div>
+      <h1>Khám Phá Kho Game APK Đa Thế Giới Anime</h1>
+      <p>
+        Chọn game bạn yêu thích, vuốt đọc phần mô tả cùng loạt ảnh minh họa xen kẽ, rồi cuộn xuống cuối cùng để bấm tải trực tiếp qua MediaFire — không giới hạn dung lượng file.
+      </p>
+    </section>
+
+    <!-- BƯỚC 1: TRANG DANH SÁCH GAME -->
+    <main id="homeView" class="anim-enter delay-2">
+      <div class="section-head">
+        <h2 class="section-title">Danh Sách Game</h2>
+        <span class="section-count" id="gameCountLabel">1 game sẵn sàng</span>
+      </div>
+
+      <div class="game-grid" id="gameGrid"></div>
+    </main>
+
+    <!-- BƯỚC 2: GIAO DIỆN CHI TIẾT GAME (VUỐT MÔ TẢ + ẢNH XEN KẼ -> CÀI ĐẶT Ở CUỐI) -->
+    <section id="detailView" class="detail-view" aria-live="polite">
+      <button type="button" class="back-btn" id="backToHomeBtn">← Quay lại danh sách game</button>
+
+      <img id="detailCover" class="detail-hero-img" src="" alt="" />
+      <h2 id="detailTitle" class="detail-title"></h2>
+      <div id="detailSpecs" class="detail-specs"></div>
+
+      <!-- Khối mô tả & ảnh xen kẽ -->
+      <div id="detailStoryStream" class="story-stream"></div>
+
+      <!-- Nút cài đặt nằm ở dưới cùng phần chi tiết -->
+      <div class="install-footer-box">
+        <div class="install-label" id="detailInstallNote">Tải trực tiếp qua MediaFire — Hỗ trợ file nhẹ lẫn file nặng</div>
+        <a id="detailDownloadBtn" class="cta-download-btn" href="#" target="_blank" rel="noopener noreferrer">
+          <span>⬇ TẢI &amp; CÀI ĐẶT NGAY</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CHÂN TRANG (FOOTER DESIGN) -->
+    <footer class="site-footer anim-enter delay-3">
+      <div class="footer-top">
+        <div class="footer-brand">Kho game apk qdz</div>
+        <nav class="footer-links" aria-label="Liên kết chân trang">
+          <a href="#homeView" id="footerHomeLink">Trang chủ</a>
+          <a href="#hero3d">Giới thiệu</a>
+          <a href="https://www.mediafire.com" target="_blank" rel="noopener noreferrer">Kho lưu trữ MediaFire</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Kho game apk qdz. Nền tảng lưu trữ file ngoài không giới hạn dung lượng.</span>
+        <span>Hỗ trợ Android APK / XAPK / ZIP</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DANH SÁCH GAME — KHI CÓ GAME MỚI HOẶC LINK MỚI, CHỈ CẦN CẬP NHẬT MẢNG NÀY
+    // =========================================================================
+    const GAMES = [
+      {
+        id: "blue-piece-2-4",
+        name: "BLUE PIECE 2.4",
+        badge: "One Piece Action",
+        size: "File APK (MediaFire)",
+        platform: "Android APK",
+        version: "v2.4",
+        cover: "1000328008.jpg",
+        excerpt: "Trải nghiệm chiến đấu phong cách One Piece kịch tính với nhiều trạng thái sức mạnh và hiệu ứng chiêu thức bùng nổ.",
+        downloadUrl: "https://www.mediafire.com/file/rwdfixovbprtxvs/BLUE_PIECE_2_4.apk/file",
+        sections: [
+          {
+            type: "text",
+            heading: "Tổng Quan Trò Chơi",
+            content: "BLUE PIECE 2.4 mang đến nhịp độ chiến đấu nhanh, các đòn đánh liên hoàn và nhiều tạo hình nhân vật quen thuộc cho người hâm mộ dòng game hành động One Piece."
+          },
+          {
+            type: "image",
+            src: "1000328009.jpg",
+            alt: "Luffy tung chiêu Hỏa Quyền rực lửa trong BLUE PIECE 2.4"
+          },
+          {
+            type: "text",
+            heading: "Lối Chơi & Hiệu Ứng Sức Mạnh",
+            content: "Người chơi có thể làm quen thao tác linh hoạt, kết hợp các đòn tấn công cận chiến lẫn kỹ năng bùng nổ trên không, phù hợp cả khi giải trí nhanh lẫn cày cuốc dài hơi."
+          },
+          {
+     
